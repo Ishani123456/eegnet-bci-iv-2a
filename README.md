@@ -22,14 +22,16 @@ Preprocessing: band-pass filtered to 4-38 Hz (isolating the mu and beta EEG rhyt
 
 EEGNet-8,2 (Lawhern et al., 2018) — a compact CNN using depthwise and separable convolutions to learn temporal (frequency) filters followed by spatial filters, mimicking classical EEG analysis techniques like CSP, but learned end-to-end. Chosen specifically for its small parameter count, which suits the limited data available per subject in this dataset.
 
-## Project Structure
+Project Structure
 
-src/
-├── dataset.py            # Loads and preprocesses data via MOABB
-├── model.py               # EEGNet architecture
-├── train.py                # Single-subject training loop
-├── run_all_subjects.py     # Trains and benchmarks across all 9 subjects
-└── evaluate.py             # Loads a checkpoint, reports per-class metrics
+├── src/
+│   ├── dataset.py          # Loads and preprocesses data via MOABB
+│   ├── model.py            # EEGNet architecture
+│   ├── train.py            # Single-subject training
+│   └── evaluate.py         # Loads a checkpoint and reports per-class metrics
+│
+└── loop/
+    └── run_all_subjects.py # Trains and benchmarks across all 9 subjects
 
 ## Setup
 
