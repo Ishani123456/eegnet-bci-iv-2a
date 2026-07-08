@@ -7,7 +7,7 @@ from sklearn.model_selection import train_test_split
 from model import EEGNet
 from dataset import load_subject_data
 
-def train_subject(subject_id=1, epochs=100, batch_size=32, lr=1e-3):
+def train_subject(subject_id=1, epochs=100, batch_size=32, lr=1e-3, verbose=True):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
 
@@ -62,10 +62,11 @@ def train_subject(subject_id=1, epochs=100, batch_size=32, lr=1e-3):
             best_val_acc = val_acc
             torch.save(model.state_dict(), f"eegnet_subject{subject_id}_best.pth")
 
-        if epoch % 10 == 0 or epoch == 1:
+        if verbose and (epoch % 10 == 0 or epoch == 1):
             print(f"Epoch {epoch:3d} | Train Loss: {train_loss:.4f} | Val Acc: {val_acc:.4f}")
 
-    print(f"Best validation accuracy: {best_val_acc:.4f}")
+    if verbose:
+        print(f"Best validation accuracy: {best_val_acc:.4f}")
     return best_val_acc
 
 if __name__ == "__main__":
